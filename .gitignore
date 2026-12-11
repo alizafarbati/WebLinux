@@ -60,3 +60,9 @@ macos_boot*.log
 # internal strategy docs (NOT public)
 MACOS-ROADMAP.md
 RND_REPORT.md
+
+# node / local env (optional tooling)
+node_modules/
+.env
+.env.local
+.env.*.local
