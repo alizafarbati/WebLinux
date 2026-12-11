@@ -48,6 +48,18 @@ in Chrome/Edge/Firefox — the default distro boots automatically.
 > ⚠️ Do **not** open `index.html` via `file://` — the emulator needs HTTP for
 > its WebAssembly worker and range reads.
 
+## Verify your checkout
+
+```bash
+python tools/check_assets.py           # assets, ROM sizes, WASM magic bytes
+python tools/check_assets.py --strict  # also require the local-only images
+```
+
+The script parses `index.html`, resolves every `images/`, `bios/` and engine
+reference against the tree, and confirms `v86.wasm` really is a WebAssembly
+module. Exit code `0` means the page has everything it needs to boot the default
+distro.
+
 ## The systems (9 total)
 
 | Distro | Media | Size | UI | Notes |
